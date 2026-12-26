@@ -1,0 +1,4 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Hertz migration"><p class="eyebrow">Migration</p><h1>Know what will not migrate automatically.</h1><p>Hertz does not claim arbitrary Python compatibility. CPython extensions do not load directly, and CPython-specific runtime behavior must be redesigned or replaced.</p><h2>Migration categories</h2><ul><li>Supported typed Python subset: translated to Hertz IR.</li><li>Dynamic constructs: diagnosed by the planned HME.</li><li>CPython C API or extension dependencies: require migration or replacement.</li><li>CPython-independent native libraries: candidates for Hertz ABI bindings.</li></ul><div class="notice">The Hertz Migration Engine is planned, not implemented in 0.0.1.</div></BaseLayout>

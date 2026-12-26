@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout>
+<p class="eyebrow">Language research · Native systems</p>
+<h1>Python-inspired syntax. An independent native runtime.</h1>
+<p class="lead">Hertz is an experimental statically typed, ahead-of-time compiled language project. Its direction is a native runtime with no CPython dependency and an explicit migration path for a typed subset of Python.</p>
+<div class="notice"><strong>Prototype status — 0.0.1.</strong> A production compiler, type checker, native backend, runtime and migration engine are not yet implemented.</div>
+<a class="button" href="./architecture">Explore the architecture</a><a class="button" href="https://github.com/hertz-language/hertz">View source</a>
+<section class="grid"><article class="panel"><h2>Static by design</h2><p>A typed frontend and shared intermediate representation are planned for native compilation.</p></article><article class="panel"><h2>Independent runtime</h2><p>Hertz executables will not embed, link, bundle, invoke or fall back to CPython.</p></article><article class="panel"><h2>Migration-first</h2><p>HME will identify unsupported Python constructs and dependency constraints.</p></article></section>
+</BaseLayout>

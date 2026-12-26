@@ -1,0 +1,5 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const items=[['Repository and CI scaffold','Experimental'],['Language specification','Proposal'],['Rust compiler workspace','Scaffold only'],['Parser and type checker','Not implemented'],['Native code backend','Not implemented'],['Independent runtime','Not implemented'],['Native Extension ABI','Proposal'],['Hertz Migration Engine','Proposal']];
+---
+<BaseLayout title="Hertz project status"><p class="eyebrow">Project status · 0.0.1</p><h1>Transparent progress, no implied capabilities.</h1><p>Statuses describe repository evidence, not future commitments.</p><div class="grid">{items.map(([name,status])=><article class="panel"><strong>{name}</strong><p>{status}</p></article>)}</div><p>Track implementation in the <a href="https://github.com/hertz-language/hertz">core repository</a>.</p></BaseLayout>

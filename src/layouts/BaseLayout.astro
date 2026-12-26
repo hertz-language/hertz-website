@@ -1,0 +1,16 @@
+---
+const { title = 'Hertz — a statically typed native language', description = 'Experimental statically typed language with an independent runtime.' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="en">
+<head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content={description} /><meta name="theme-color" content="#111827" /><title>{title}</title></head>
+<body>
+<header><a class="brand" href={base}>HERTZ</a><nav><a href={base + 'learn/'}>Learn</a><a href={base + 'architecture/'}>Architecture</a><a href={base + 'migration/'}>Migration</a><a href={base + 'status/'}>Status</a><a href="https://github.com/hertz-language/hertz">GitHub</a></nav></header>
+<main><slot /></main>
+<footer><span>Hertz · Experimental specification/prototype</span><a href="https://github.com/hertz-language">GitHub organization</a></footer>
+</body>
+</html>
+<style is:global>
+:root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#0b1020;color:#e5e7eb}*{box-sizing:border-box}body{margin:0;min-height:100vh}a{color:#f6b94a;text-decoration:none}a:hover{text-decoration:underline}header,footer{max-width:1120px;margin:auto;padding:1.4rem 1.5rem;display:flex;justify-content:space-between;align-items:center;gap:2rem;border-bottom:1px solid #263047}footer{border-top:1px solid #263047;border-bottom:0;color:#9ca3af;font-size:.9rem}.brand{font-weight:900;letter-spacing:.18em;color:#fff}nav{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.92rem}main{max-width:1120px;margin:auto;padding:4rem 1.5rem 6rem;min-height:70vh}h1{font-size:clamp(2.6rem,7vw,5.5rem);line-height:1.02;letter-spacing:-.055em;max-width:900px}h2{letter-spacing:-.03em;margin-top:2rem}p,li{color:#b8c2d6;line-height:1.75;max-width:75ch}.eyebrow{color:#f6b94a;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;font-weight:700}.lead{font-size:1.25rem}.notice{border:1px solid #80652f;background:#241d12;border-radius:12px;padding:1rem 1.2rem;margin:2rem 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:2rem}.panel{border:1px solid #263047;background:#111a2d;padding:1.3rem;border-radius:14px}.button{display:inline-block;border-radius:999px;background:#f6b94a;color:#161616;padding:.85rem 1.2rem;font-weight:750;margin:.5rem .5rem .5rem 0}@media(max-width:650px){header,footer{align-items:flex-start;flex-direction:column}nav{gap:.8rem}main{padding-top:2.5rem}}
+</style>
