@@ -29,3 +29,21 @@ test('playground never presents mock execution as compiler output', async ({ pag
   await expect(page.getByRole('button', { name: 'Run unavailable' })).toBeDisabled();
   await expect(page.getByText('No compiler is connected. This is an editable source preview only.')).toBeVisible();
 });
+
+
+test('all internal navigation stays inside the GitHub Pages base path', async ({ page }) => {
+  await page.goto('/hertz-website/');
+  const internalLinks = await page.locator('a[href]').evaluateAll(links =>
+    links.map(link => (link as HTMLAnchorElement).getAttribute('href') || '')
+      .filter(href => href.startsWith('/') || href.startsWith('./') || href.startsWith('../'))
+  );
+  for (const href of internalLinks) {
+    const resolved = new URL(href, page.url());
+    expect(resolved.pathname).toMatch(/^\/hertz-website(?:\/|$)/);
+  }
+
+  for (const path of ['/docs/', '/playground/', '/downloads/', '/contributors/', '/issues/', '/architecture/', '/migration/', '/status/']) {
+    const response = await page.request.get(`/hertz-website${path}`);
+    expect(response.status(), `${path} should resolve`).toBe(200);
+  }
+});

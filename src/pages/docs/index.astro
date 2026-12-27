@@ -2,6 +2,7 @@
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import { getDocs } from '../../data/docs';
 const docs = (await getDocs()).filter(doc=>doc.slug!=='index');
+const base = import.meta.env.BASE_URL;
 ---
-<DocsLayout slug="index"><h1>Hertz documentation</h1><p>Guides, reference material, and architecture notes for the Hertz language and its ecosystem. Each topic is labelled by its implementation maturity.</p><div class="doc-cards">{docs.map(doc=><a class="panel" href={`/docs/${doc.slug}/`}><span class="tag">{doc.status}</span><h3>{doc.title}</h3><p>{doc.summary}</p><small>{doc.section}</small></a>)}</div></DocsLayout>
+<DocsLayout slug="index"><h1>Hertz documentation</h1><p>Guides, reference material, and architecture notes for the Hertz language and its ecosystem. Each topic is labelled by its implementation maturity.</p><div class="doc-cards">{docs.map(doc=><a class="panel" href={`${base}docs/${doc.slug}/`}><span class="tag">{doc.status}</span><h3>{doc.title}</h3><p>{doc.summary}</p><small>{doc.section}</small></a>)}</div></DocsLayout>
 <style>.doc-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:2rem}.doc-cards h3{margin:.7rem 0 .3rem}.doc-cards p{font-size:.85rem}.doc-cards small{color:var(--muted)}.doc-cards a{color:var(--text)}.doc-cards a:hover{text-decoration:none;border-color:var(--accent)}</style>

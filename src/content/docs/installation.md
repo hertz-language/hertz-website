@@ -7,7 +7,7 @@ section: "Start here"
 
 # Installation
 
-The Hertz v0.0.3 release publishes Linux x86_64 and Windows x86_64 archives. Check the [Downloads page](/downloads/) for the latest verified assets.
+The Hertz v0.0.3 release publishes Linux x86_64 and Windows x86_64 archives. Check the [Downloads page](../../downloads/) for the latest verified assets.
 
 ## Linux x86_64
 
