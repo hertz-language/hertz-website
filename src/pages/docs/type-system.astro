@@ -1,0 +1,9 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { getEntry } from 'astro:content';
+import { render } from 'astro:content';
+const entry = await getEntry('docs', 'type-system');
+if (!entry) throw new Error('Missing documentation page: type-system');
+const { Content } = await render(entry);
+---
+<DocsLayout slug="type-system"><Content /></DocsLayout>

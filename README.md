@@ -1,13 +1,48 @@
 # Hertz Website
 
-Astro static website. The core repository is the normative source for language semantics and architecture.
+Official developer portal for the [Hertz programming language](https://github.com/hertz-language/hertz).
+
+## Stack
+
+- Astro 5 + TypeScript
+- Astro content collection for Markdown documentation
+- GitHub REST API for public contributors, releases, and issues
+- Static output suitable for GitHub Pages
 
 ## Development
 
-Requires Node.js 22+ and pnpm. Run pnpm install, pnpm dev, pnpm check and pnpm build.
+```sh
+pnpm install
+pnpm dev
+```
 
-## Deployment
+## Validation and build
 
-The workflow deploys from main to GitHub Pages. The repository Pages source must be configured as GitHub Actions. Default URL: https://hertz-language.github.io/hertz-website/
+```sh
+pnpm check
+pnpm build
+pnpm preview
+```
 
-Astro uses base path /hertz-website. Update site/base if a custom domain is adopted.
+## Routes
+
+- `/` — project home and contributor preview
+- `/docs/` — documentation portal
+- `/playground/` — editable syntax preview (execution unavailable until a compiler service exists)
+- `/downloads/` — verified GitHub release assets
+- `/contributors/` — contributor directory
+- `/issues/` — latest issues across official repositories
+- `/architecture/`, `/migration/`, `/status/`
+- `/api/docs.json`, `/api/status.json`, `/api/health.json` — machine-readable metadata in static deployment output
+
+## GitHub data
+
+The site reads public data from `hertz-language`. Optionally set `GITHUB_TOKEN` in the build environment to raise API rate limits. It is server/build-time only and must never use a `PUBLIC_` prefix.
+
+## MCP
+
+See [MCP.md](./MCP.md). Public JSON metadata is generated as part of the static site. A hosted Streamable HTTP MCP service is a separate deployment and is not claimed to be live.
+
+## Current language limitations
+
+The core v0.0.3 README states that the Rust workspace is a scaffold and the CLI is status-only. A production parser, type checker, native backend, and runtime are not implemented. The playground deliberately does not fake code execution.

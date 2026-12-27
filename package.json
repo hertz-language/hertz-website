@@ -5,13 +5,20 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && node scripts-verify-build.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "verify:build": "node scripts-verify-build.mjs",
+    "test": "playwright test",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",
-    "astro": "^5.7.0",
-    "typescript": "^5.8.3"
+    "astro": "7.5.3",
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
   }
 }

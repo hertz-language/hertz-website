@@ -1,0 +1,9 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { getEntry } from 'astro:content';
+import { render } from 'astro:content';
+const entry = await getEntry('docs', 'cli');
+if (!entry) throw new Error('Missing documentation page: cli');
+const { Content } = await render(entry);
+---
+<DocsLayout slug="cli"><Content /></DocsLayout>

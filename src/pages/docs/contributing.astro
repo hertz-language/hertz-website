@@ -1,0 +1,9 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { getEntry } from 'astro:content';
+import { render } from 'astro:content';
+const entry = await getEntry('docs', 'contributing');
+if (!entry) throw new Error('Missing documentation page: contributing');
+const { Content } = await render(entry);
+---
+<DocsLayout slug="contributing"><Content /></DocsLayout>

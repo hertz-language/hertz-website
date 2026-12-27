@@ -1,0 +1,9 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { getEntry } from 'astro:content';
+import { render } from 'astro:content';
+const entry = await getEntry('docs', 'architecture');
+if (!entry) throw new Error('Missing documentation page: architecture');
+const { Content } = await render(entry);
+---
+<DocsLayout slug="architecture"><Content /></DocsLayout>
