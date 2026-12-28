@@ -1,9 +1,8 @@
 import { defineConfig } from 'astro/config';
 
-// This repository is deployed as a GitHub Pages project site, not the
-// hertz-language.github.io organization root.
+// This repository is published at the custom-domain root.
 export default defineConfig({
-  site: 'https://hertz-language.github.io',
-  base: '/hertz-website',
+  site: 'https://hertz.strix.website',
+  base: '/',
   trailingSlash: 'always',
 });
