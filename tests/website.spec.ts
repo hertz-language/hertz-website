@@ -100,3 +100,27 @@ test('every published documentation topic route loads', async ({ page }) => {
   expect(payload.version).toBe('0.0.5');
   expect(payload.docs.length).toBe(14);
 });
+
+test('contributor portal provides pathways and working issue filters', async ({ page }) => {
+  await page.goto('/contribute/');
+  await expect(page.getByRole('heading', { name: 'Build Hertz with us.' })).toBeVisible();
+  await expect(page.getByLabel('Repository')).toBeVisible();
+  await expect(page.getByLabel('Skill')).toBeVisible();
+  await expect(page.getByLabel('Search')).toBeVisible();
+  await expect(page.getByLabel('Difficulty')).toBeVisible();
+  await page.getByLabel('Difficulty').selectOption('beginner');
+  await expect(page.getByRole('heading', { name: 'Contribution lifecycle' })).toBeVisible();
+  await page.getByLabel('Repository').selectOption('hertz');
+  await expect(page.locator('#feed-count')).toContainText(/issues shown/);
+  await page.getByLabel('Search').fill('unlikely-issue-title-123');
+  await expect(page.locator('#filter-empty')).toBeVisible();
+});
+
+test('contributor portal explains source data and static-feed freshness', async ({ page }) => {
+  await page.goto('/contribute/');
+  await expect(page.getByText(/This static snapshot refreshes on scheduled website deployments/)).toBeVisible();
+  const safeLinks = await page.locator('#issue-list a').evaluateAll(links =>
+    links.every(link => (link as HTMLAnchorElement).target === '_blank' && (link as HTMLAnchorElement).rel.includes('noreferrer'))
+  );
+  expect(safeLinks).toBeTruthy();
+});

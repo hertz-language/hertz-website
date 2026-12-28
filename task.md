@@ -428,5 +428,47 @@ Release reference: https://github.com/hertz-language/hertz/releases/tag/v0.0.5
 - [x] Rewrote the VS Code guide with command mapping, CLI setup, executable lookup order and explicit non-goals.
 - [x] Clarified that extension package version/publication is independent from the core compiler release; link to the extension Releases page rather than guessing a VSIX filename/version.
 - [x] Production Astro check/build and build-artifact verification passed after the documentation update: 24 static pages, 28 required artifacts and 14 docs entries.
-- [ ] Run the Playwright suite after final edits and verify deployment through the public custom domain.
+- [x] Run the Playwright suite after final edits: 10/10 tests passed locally. Public deployment verification remains pending.
 - [ ] Commit and push the preserved website work branch after browser tests pass.
+
+
+## Contributor portal programme — December 2026 review
+
+Scope: turn the current contributor directory and contributing article into a usable, evidence-backed onboarding and contribution-discovery portal. The website must use GitHub as the source of truth and must not invent issue, contributor or activity data.
+
+### P0 — Contributor entry point and discovery
+- [x] C-021 Create a dedicated /contribute/ landing page with clear paths for first-time, Rust/compiler, testing, documentation and website contributors.
+- [x] C-022 Add a beginner pathway with prerequisites, realistic time expectations, first issue, local setup and PR steps.
+- [x] C-023 Add a compiler contribution pathway that links to the core repository architecture and Rust workspace map.
+- [x] C-024 Add documentation contribution instructions with examples of useful changes requiring no compiler expertise.
+- [x] C-025 Add testing pathway for parser fixtures, CLI integration tests and regression tests.
+- [x] C-026 Add website contribution pathway for Astro, TypeScript, accessibility and documentation UX.
+- [x] C-027 Add a live good-first-issue feed backed by GitHub APIs and curated repository/label allowlists.
+- [x] C-028 Add repository filtering to contribution discovery.
+- [x] C-029 Add skill/difficulty filtering and clear empty/error/rate-limit states.
+- [x] C-030 Add a clear issue-to-PR-to-review-to-merge contribution lifecycle.
+
+### P1 — Contributor information and recognition
+- [ ] C-031 Upgrade contributor page to include supported repository filters and meaningful sorting.
+- [ ] C-032 Add source attribution and explain what GitHub contribution counts represent and their limitations.
+- [ ] C-033 Add first-time contributor recognition only from verified merged PR data.
+- [ ] C-034 Add contributor spotlights with opt-in and a defined factual editorial process.
+- [ ] C-035 Add technical contribution highlights linked to actual PRs/releases.
+- [ ] C-036 Add maintainer/area-owner information only when approved and verified.
+- [ ] C-037 Add community activity links to GitHub Discussions and other verified official channels.
+- [ ] C-038 Add contributor metrics with clear definitions and date ranges.
+
+### P1 — GitHub data reliability
+- [x] C-046 Centralize contributor, issue, pull-request and repository API access behind typed clients.
+- [x] C-047 Add pagination for issue and pull-request discovery instead of fixed per-repository slices.
+- [ ] C-048 Add resilient caching/revalidation for contributors, issues and repository data.
+- [ ] C-049 Test missing fields, partial repository failure, empty issue feeds, API rate limits and network timeouts.
+- [x] C-050 Ensure build-time/static generation does not make the contributor discovery data permanently stale; select and document a compatible revalidation approach for the current static hosting.
+
+### Quality and acceptance
+- [ ] Add Playwright tests for contribution filters, external GitHub links, empty state, API failure and mobile navigation.
+- [ ] Verify accessibility and keyboard interactions for every filter and CTA.
+- [ ] Keep reduced-motion behavior on contributor showcase and avoid forced auto-scroll for reduced-motion users.
+- [ ] Verify all displayed contributor and activity data against GitHub source records.
+- [ ] Make every suggested beginner task link to an existing issue with a complete acceptance criteria section.
+- [ ] Do not claim Projects V2, Discussions, Codespaces or a community server is enabled until verified in GitHub organization settings.
