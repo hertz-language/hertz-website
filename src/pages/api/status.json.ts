@@ -1,2 +1,58 @@
 import type { APIRoute } from 'astro';
-export const GET: APIRoute = async () => new Response(JSON.stringify({ project:'Hertz', version:'0.0.3', status:'experimental specification/prototype', capabilities:{ rust_workspace:true, status_cli:true, parser:false, type_checker:false, native_backend:false, production_runtime:false, migration_engine:false }, source:'https://github.com/hertz-language/hertz', notice:'Proposal and roadmap items are not implemented behavior.' }, null, 2), { headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=300'} });
+
+export const GET: APIRoute = () => new Response(JSON.stringify({
+  project: 'Hertz',
+  version: '0.0.5',
+  release: 'https://github.com/hertz-language/hertz/releases/tag/v0.0.5',
+  status: 'experimental typed-language compiler prototype',
+  executable: 'hz',
+  syntax: {
+    profile: 'selected Python-style syntax profile',
+    complete_python_grammar: false,
+    parser: 'Hertz-owned Rust lexer, AST and parser',
+  },
+  typing: {
+    default: 'strict-static',
+    function_parameter_annotations: 'required',
+    function_return_annotations: 'required',
+    local_scalar_inference: 'supported subset',
+    Any: 'explicit semantic escape hatch; never inferred; native codegen unsupported',
+    object: 'safe semantic top type; native codegen unsupported',
+  },
+  capabilities: {
+    rust_compiler: true,
+    hertz_owned_parser: true,
+    semantic_type_checker: 'restricted subset',
+    ownership_analysis: 'restricted subset',
+    typed_ir_to_mir: 'supported subset',
+    mir_verifier: true,
+    cranelift_native_backend: 'restricted subset',
+    native_linker: 'Linux glibc x86_64 and Windows x86_64',
+    cli_self_update: true,
+    linux_glibc_cli: true,
+    linux_musl_cli: true,
+    windows_x86_64_cli: true,
+    production_runtime: false,
+    complete_standard_library: false,
+    package_manager: false,
+    formatter: false,
+    linter: false,
+    test_runner: false,
+    language_server: false,
+    migration_engine: false,
+  },
+  platforms: {
+    linux_x86_64_glibc: 'supported CLI and native compiler',
+    linux_x86_64_musl: 'CLI distribution; native program linking not supported',
+    windows_x86_64_msvc: 'supported CLI and native compiler',
+    arm64: 'not supported by v0.0.5 release artifacts',
+    macos: 'not supported by v0.0.5 release artifacts',
+  },
+  source: 'https://github.com/hertz-language/hertz',
+  notice: 'Parser acceptance, static semantic support and native execution are separate. This release does not implement complete Python grammar or CPython runtime compatibility.',
+}, null, 2), {
+  headers: {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'public, max-age=300',
+  },
+});

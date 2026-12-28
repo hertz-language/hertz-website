@@ -1,14 +1,20 @@
 ---
 title: "Standard library"
-summary: "Current standard-library implementation status."
+summary: "Current runtime library prototype and standard-library roadmap."
 status: "Planned"
 section: "Language"
 ---
 
 # Standard library
 
-The Hertz standard library is part of the language's intended independent runtime and ecosystem. It is not yet a complete, supported API surface in the current prototype.
+Hertz v0.0.5 does not ship a complete Python-compatible standard library. The compiler/runtime repository contains a small runtime prototype and value/container foundations, but the required module inventory is a roadmap, not a claim that 50 modules are implemented.
 
-A module reference must be published only after its API, semantics, version, and tests are available in source. Do not assume Python standard-library modules are automatically included or compatible.
+## Compatibility rule
 
-The separate HTTP, ORM, database, UI, and test repositories are ecosystem projects; their existence does not imply the corresponding libraries are currently loadable by the compiler.
+Python module names in the planning inventory do not imply Python API or behavioral compatibility. Each Hertz module needs its own API specification, semantics, version, ownership contract, implementation, tests and compatibility status before it can be described as available.
+
+## Ecosystem repositories
+
+The organization may contain HTTP, ORM, database, UI and testing repositories. Their existence does not imply that these packages are installable through hz, integrated with a stable package manager, or compatible with the v0.0.5 runtime.
+
+Spectrum package management and package publishing are planned.

@@ -1,21 +1,28 @@
 ---
 title: "Migration from Python"
-summary: "Assess the Python subset and dependency boundary."
+summary: "Assess source syntax, static semantics and CPython dependency boundaries."
 status: "Proposal"
 section: "Language"
 ---
 
 # Migration from Python
 
-Hertz is not a drop-in replacement for CPython. The proposed migration path relies on a constrained statically analyzable subset and explicit dependency assessment.
+Hertz is not a drop-in replacement for CPython. A Python-looking source file may still use syntax outside the selected Hertz profile, semantics the type checker does not support, or runtime/package behavior that Hertz does not provide.
 
-## Migration categories
+## Assess three dimensions independently
 
-- **Candidate syntax:** Python-compatible source constructs accepted by a future frontend.
-- **Dynamic behavior:** reflection, dynamic execution, monkey-patching, and runtime mutation may require redesign or diagnostics.
-- **CPython-dependent packages:** require replacement or explicit migration; binary extensions do not load by default.
-- **Native dependencies:** CPython-independent native libraries may be considered for a future Hertz ABI binding.
+- **Syntax:** is the construct accepted by the selected Hertz parser?
+- **Semantics:** can Hertz statically type-check the construct with its ownership rules?
+- **Runtime/package:** can the native backend execute it, and are its required libraries/modules available?
+
+## Common migration boundaries
+
+- Dynamic execution (eval/exec), reflection and monkey-patching are not general-purpose Hertz runtime features.
+- CPython object model and CPython C API dependencies are not automatically supported.
+- CPython binary extensions do not load directly into Hertz.
+- Python standard-library modules and third-party Python packages are not automatically available.
+- CPython-independent native libraries may be candidates for a future Hertz ABI, subject to explicit ownership, error and platform contracts.
 
 ## HME status
 
-The Hertz Migration Engine is a proposal. It is not currently available as a migration command or automated compatibility report. Read the [migration-engine design](https://github.com/hertz-language/hertz/blob/main/docs/13-migration-engine.md).
+The Hertz Migration Engine (HME) remains a proposal. It is not a working hz migrate command or automated project compatibility scanner in v0.0.5.

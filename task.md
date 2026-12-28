@@ -2,7 +2,7 @@
 
 > **Project:** Hertz Programming Language
 > **Repository:** `hertz-language/hertz-website`
-> **Current stack:** Astro 5 + TypeScript
+> **Current stack:** Astro 7 + TypeScript
 > **Primary objective:** Turn the current informational website into the official developer portal for the Hertz language, its tooling, contributors, releases, documentation, and AI integrations.
 
 ---
@@ -384,38 +384,49 @@ The website upgrade is complete only when:
 
 ---
 
-## Current implementation status (27 December 2026)
+## Current implementation status — Hertz v0.0.5 website refresh (27 December 2026)
 
-### Completed in the website repository
-- [x] Light/dark theme toggle with system preference and local persistence.
-- [x] Responsive shared layout, navigation, footer, favicon, metadata, 404 page, robots file, and sitemap.
-- [x] Homepage redesign with GitHub contributor auto-scroll preview and organization repository links.
-- [x] Contributors page aggregating/deduplicating public GitHub contributor data.
-- [x] Downloads/release page for the language, editor extension, and ecosystem repositories using real GitHub release assets.
-- [x] Issues page with repository, state, and title filters; PRs excluded from issue results.
-- [x] Documentation portal with 14 Markdown topics, maturity labels, sidebar, page navigation, search filtering, and responsive layout.
-- [x] Playground editor preview with examples, copy/reset controls, and explicit unavailable execution state.
-- [x] Static machine-readable docs/status/health JSON endpoints and MCP deployment specification.
-- [x] README and MCP deployment documentation.
-- [x] `pnpm check` passed with zero errors (Astro 7 currently reports six TypeScript deprecation hints from the compatibility `z` export).
-- [x] `pnpm build` passed; 24 static pages generated.
-- [x] `pnpm verify:build` passed; 16 key artifacts and 14 documentation entries verified.
-- [x] Playwright browser smoke tests passed (3/3) using installed system Google Chrome.
-- [x] `pnpm audit --prod` reports no known vulnerabilities after Astro 7.5.3 upgrade and `domutils`/`css-what` overrides.
+### Completed in this update
 
-### Not completed / infrastructure or compiler dependency
-- [ ] Real playground compilation/execution: blocked by the current core compiler; the v0.0.3 CLI is status-only.
-- [ ] Hosted MCP Streamable HTTP endpoint: requires a separately deployed MCP service; static GitHub Pages does not host it.
-- [ ] Live API route execution: JSON files are generated at build time in static mode. GitHub data is a build-time snapshot, not a live client-side feed.
-- [ ] Complete visual browser/accessibility/Lighthouse audit (automated route/theme smoke tests pass; WCAG/Lighthouse audit not complete).
-- [ ] Dedicated release page separate from Downloads (currently unified in Downloads).
-- [ ] Expand docs further from every relevant core, runtime, VS Code, and ecosystem repository API/source file.
-- [ ] Commit and push changes after final review (not performed).
+- [x] Align homepage title, description, release marker and feature claims with the published Hertz v0.0.5 release.
+- [x] Replace stale v0.0.3 status-only/scaffold claims with the verified Rust frontend, restricted static checker, MIR verification, Cranelift backend, native linking and hz CLI scope.
+- [x] Rewrite all 14 documentation collection pages: introduction, installation, quickstart, CLI, architecture, runtime, type system, syntax, migration, standard library, networking/async, contributing, VS Code and AI/MCP integration.
+- [x] Update Linux glibc/musl and Windows x86_64 install/update/checksum guidance.
+- [x] Document the old hertz v0.0.3 CLI name and the v0.0.5 hz executable migration without suggesting removal of source repositories.
+- [x] Update architecture and status pages with the real v0.0.5 pipeline and support boundaries.
+- [x] Update machine-readable status and documentation JSON APIs to version 0.0.5.
+- [x] Update Downloads installation guidance and Playground messaging. Browser execution remains intentionally disabled; it does not fake compiler output.
+- [x] Update website package metadata to 0.0.5 and website README.
+- [x] Add build verification for v0.0.5 metadata and all 14 documentation entries.
+- [x] Add Playwright checks for v0.0.5 homepage, status, docs, APIs and the non-executing browser playground.
+- [x] Verify the quickstart source against the actual v0.0.5 compiler: parse and check passed; run returned expected process exit code 42.
+- [x] Run Astro check, production build, build metadata verification, all documentation route tests, production dependency audit and Playwright browser tests.
 
-## Implementation notes
+### Verified locally
 
-- Keep the website primarily Astro; introduce React or another interactive island only where the editor, search, filters, or carousel require it.
-- Use a shared typed GitHub data layer rather than fetching GitHub independently in every page.
-- Keep the documentation content in version-controlled Markdown/MDX or another structured content collection.
-- Keep the MCP service as a separately deployable service if required by the selected hosting platform.
-- Treat security and truthfulness as release blockers, especially for arbitrary code execution and AI-facing documentation.
+- Astro check: zero errors and zero warnings; six deprecation hints remain from Astro's compatibility z export in the content schema.
+- Production build: passed; 24 static pages generated.
+- Build verification: passed; 28 required artifacts and 14 documentation entries validated for v0.0.5.
+- Playwright: 8/8 browser tests passed.
+- Quickstart compiler verification: hz parse and hz check passed; hz run exited 42 as expected.
+
+### Remaining / not claimed complete
+
+- [ ] Full WCAG AA and Lighthouse performance/accessibility/SEO audit.
+- [ ] Browser-side compiler execution service; Playground remains a syntax preview by design.
+- [ ] Hosted MCP endpoint; MCP remains documented as planned.
+- [ ] Dedicated VS Code extension v0.0.5-compatible update has not yet been published; website links to official extension releases and distinguishes the local update branch from a published VSIX.
+- [ ] Verify deployment on the official website domain and GitHub Pages base path.
+- [ ] Commit/push/PR and deployment after final review; no website changes have been pushed as part of this local update.
+
+Release reference: https://github.com/hertz-language/hertz/releases/tag/v0.0.5
+
+### Final verification pass — 28 December 2026
+
+- [x] Re-checked core v0.0.5 release metadata and documented the published CLI name, selected syntax profile, strict typing, native-subset boundaries and installer targets.
+- [x] Re-checked the VS Code extension source and package manifest: `.hz` association, grammar/snippets, six commands, JSON diagnostic mapping, output channel and `hz.executable` resolution.
+- [x] Rewrote the VS Code guide with command mapping, CLI setup, executable lookup order and explicit non-goals.
+- [x] Clarified that extension package version/publication is independent from the core compiler release; link to the extension Releases page rather than guessing a VSIX filename/version.
+- [x] Production Astro check/build and build-artifact verification passed after the documentation update: 24 static pages, 28 required artifacts and 14 docs entries.
+- [ ] Run the Playwright suite after final edits and verify deployment through the public custom domain.
+- [ ] Commit and push the preserved website work branch after browser tests pass.

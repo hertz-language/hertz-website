@@ -1,8 +1,39 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getReleases } from '../lib/github';
-const groups=await getReleases();const core=groups.find(x=>x.repository==='hertz')?.releases[0];
-const statuses=[['Rust workspace scaffold','Implemented'],['Status CLI','Implemented'],['Language specification','Proposal'],['Python-compatible frontend','Proposal'],['Parser','Not implemented'],['Static type checker','Not implemented'],['Typed IR pipeline','Not implemented'],['Native code backend','Not implemented'],['Independent production runtime','Not implemented'],['Hertz Migration Engine','Proposed']];
+const groups = await getReleases();
+const core = groups.find((group) => group.repository === 'hertz')?.releases[0];
+const statuses = [
+  ['Hertz-owned Rust lexer, AST and parser', 'Implemented'],
+  ['Selected Python-style syntax profile', 'Experimental'],
+  ['Strict static type checking', 'Experimental'],
+  ['Explicit Any and safe object type semantics', 'Experimental'],
+  ['Ownership analysis', 'Experimental'],
+  ['Typed semantic IR and MIR verification', 'Experimental'],
+  ['Cranelift native code generation', 'Experimental'],
+  ['Native linking and execution', 'Experimental'],
+  ['CLI self-update and SHA-256 installers', 'Implemented'],
+  ['Linux glibc and musl CLI distributions', 'Implemented'],
+  ['Windows x86_64 CLI distribution', 'Implemented'],
+  ['Complete Python grammar/runtime compatibility', 'Not implemented'],
+  ['Native Any/object runtime ABI', 'Not implemented'],
+  ['Complete standard library and package manager', 'Planned'],
+  ['Formatter, linter, test runner and LSP', 'Planned'],
+  ['Hertz Migration Engine', 'Proposal'],
+];
 ---
-<BaseLayout title="Project status · Hertz"><p class="eyebrow">Implementation status</p><h1>Evidence over promises.</h1><p class="lead">Current status is based on the public core repository and its released source. Proposal documents are not treated as implemented functionality.</p><div class="notice"><strong>Latest core release: {core?.tag_name ?? 'Unavailable'}.</strong> The core README describes the Rust workspace as a scaffold and the CLI as status-only.</div><div class="status-list">{statuses.map(([name,status])=><div class="status-row"><strong>{name}</strong><span class:list={{done:status==='Implemented'}}>{status}</span></div>)}</div><p>See the <a href="https://github.com/hertz-language/hertz/blob/main/ROADMAP.md">core roadmap</a> and <a href="https://github.com/hertz-language/hertz">source repository</a>.</p></BaseLayout>
-<style>.status-list{border-top:1px solid var(--border);margin:2rem 0}.status-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}.status-row span{color:var(--muted);font-size:.84rem}.status-row .done{color:#378451;font-weight:800}</style>
+<BaseLayout title="Project status · Hertz">
+  <p class="eyebrow">Implementation status · v0.0.5</p>
+  <h1>Evidence over promises.</h1>
+  <p class="lead">Hertz v0.0.5 is an experimental Rust-native compiler release. Status below distinguishes implemented compiler components from the narrower semantic and native execution subsets.</p>
+  <div class="notice"><strong>Latest core release: {core?.tag_name ?? 'v0.0.5'}.</strong> <a href="https://github.com/hertz-language/hertz/releases/tag/v0.0.5">View v0.0.5 release and artifacts ↗</a></div>
+  <div class="status-list">{statuses.map(([name, status]) => <div class="status-row"><strong>{name}</strong><span class:list={{ done: status === 'Implemented', experimental: status === 'Experimental' }}>{status}</span></div>)}</div>
+  <p>Parser acceptance does not imply semantic or native execution support. See the <a href="https://github.com/hertz-language/hertz/blob/main/docs/COMPATIBILITY-MATRIX.md">feature compatibility matrix</a>, <a href="https://github.com/hertz-language/hertz/blob/main/ROADMAP.md">core roadmap</a> and <a href="https://github.com/hertz-language/hertz">source repository</a>.</p>
+</BaseLayout>
+<style>
+.status-list{border-top:1px solid var(--border);margin:2rem 0}
+.status-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.status-row span{color:var(--muted);font-size:.84rem}
+.status-row .done{color:#378451;font-weight:800}
+.status-row .experimental{color:#a66a20;font-weight:700}
+</style>

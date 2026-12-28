@@ -1,4 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Learn Hertz"><p class="eyebrow">Learning path</p><h1>Learn the project before the language exists.</h1><p>Hertz is a research and prototype project. Start with the specification and track implementation status.</p><ol><li><a href="https://github.com/hertz-language/hertz/blob/main/docs/01-product-vision.md">Product vision</a></li><li><a href="https://github.com/hertz-language/hertz/blob/main/docs/02-language-specification.md">Language specification</a></li><li><a href="https://github.com/hertz-language/hertz/blob/main/docs/03-type-system.md">Type system proposal</a></li><li><a href="https://github.com/hertz-language/hertz/blob/main/ROADMAP.md">Implementation roadmap</a></li></ol><div class="notice">There is no supported compiler command or stable language syntax in 0.0.1.</div></BaseLayout>
+<BaseLayout title="Learn Hertz">
+  <p class="eyebrow">Learning path · v0.0.5</p>
+  <h1>Learn the language and its boundaries.</h1>
+  <p class="lead">Start with the installed compiler, then learn the selected Python-style syntax profile, strict type system and supported native subset.</p>
+  <ol>
+    <li><a href="/hertz-website/docs/installation/">Install Hertz v0.0.5</a> and verify hz --version.</li>
+    <li><a href="/hertz-website/docs/quickstart/">Build and run the quickstart program.</a></li>
+    <li><a href="/hertz-website/docs/syntax/">Read the selected syntax profile.</a></li>
+    <li><a href="/hertz-website/docs/type-system/">Understand strict typing, Any and object.</a></li>
+    <li><a href="https://github.com/hertz-language/hertz/blob/main/docs/COMPATIBILITY-MATRIX.md">Check the feature compatibility matrix.</a></li>
+  </ol>
+  <div class="notice">Hertz is experimental. Parser acceptance, static semantic support and native execution are distinct. Do not assume complete Python grammar or CPython compatibility.</div>
+</BaseLayout>

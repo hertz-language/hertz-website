@@ -1,37 +1,70 @@
 ---
 title: "Quickstart"
-summary: "Explore the CLI and distinguish syntax examples from runnable programs."
+summary: "Compile and run a small statically typed Hertz program with v0.0.5."
 status: "Experimental"
 section: "Start here"
 ---
 
 # Quickstart
 
-This quickstart gets the current toolchain installed and explains what it can and cannot do today.
+Install Hertz v0.0.5 first. Confirm the CLI:
 
-## Check the toolchain
+~~~sh
+hz --version
+hz doctor
+~~~
 
-```sh
-hertz version
-hertz status
-```
+## Create a source file
 
-The status command reports that the current release includes a Rust workspace scaffold and a status CLI. Parsing, type checking, intermediate representation, native code generation, and a production runtime are not implemented.
+Save the following as main.hz:
 
-## Explore the proposed source syntax
+~~~python
+def add(left: int, right: int) -> int:
+    return left + right
 
-The following is an illustrative Python-syntax-compatible example, not a program accepted by the current Hertz compiler:
 
-```python
-def greet(name: str) -> str:
-    return f"Hello, {name}!"
+def main() -> int:
+    answer: int = add(19, 23)
+    return answer
+~~~
 
-message = greet("Hertz")
-print(message)
-```
+This uses Python-style def, indentation, annotations and calls. Function parameter and return annotations are required. Local scalar inference is available for supported expressions.
 
-Do not treat a code block on this page as a verified compilation test unless it is explicitly marked as executed by a compiler version. The current public CLI cannot execute this example.
+## Parse, check, compile and run
 
-## Where to go next
+~~~sh
+hz parse main.hz
+hz check main.hz
+hz compile main.hz
+hz run main.hz
+~~~
 
-Read the [language specification](https://github.com/hertz-language/hertz/blob/main/docs/02-language-specification.md), [type-system proposal](https://github.com/hertz-language/hertz/blob/main/docs/03-type-system.md), and [roadmap](https://github.com/hertz-language/hertz/blob/main/ROADMAP.md).
+The sample program returns process exit code 42. hz run therefore exits with 42; this is expected for this example.
+
+## JSON diagnostics
+
+~~~sh
+hz parse main.hz --format=json
+hz check main.hz --format=json
+~~~
+
+On failure, structured diagnostic JSON is written to stderr. It contains a diagnostic code, severity, message, source and optional span/labels/notes/suggestions.
+
+## Strict typing
+
+~~~python
+def identity(value: Any) -> Any:
+    return value
+
+
+def total(left: int, right: int) -> int:
+    return left + right
+~~~
+
+Any is explicit and never inferred. It is permissive in semantic type compatibility but ownership rules still apply. object is a safe top type and does not permit arbitrary dynamic operations. Both Any and object are currently rejected by native code generation.
+
+## Know the boundary
+
+The parser implements the selected Hertz Python-style syntax profile, not all Python grammar. The static checker and native backend support narrower subsets. Consult the syntax profile, type system and core compatibility matrix before relying on a feature.
+
+Spectrum package management, formatter, linter, test runner, LSP and debugger are not implemented in v0.0.5.

@@ -1,5 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
-<BaseLayout title="Architecture · Hertz"><p class="eyebrow">System design</p><h1>Two frontends. One typed IR. A native runtime.</h1><p class="lead">The proposed architecture separates syntax, static analysis, intermediate representation, native code generation, and runtime responsibilities.</p><div class="pipeline"><div>Python-compatible source<br/><small>.hz / constrained .py</small></div><b>↓</b><div>Parser & source mapping</div><b>↓</b><div>Name resolution & type analysis</div><b>↓</b><div>Typed intermediate representation</div><b>↓</b><div>Native backend & independent runtime</div></div><div class="notice">Proposal, not current implementation. The released compiler contains a Rust workspace scaffold and status CLI. LLVM is a candidate backend, not integrated or finally selected.</div><div class="grid"><article class="panel"><h3>Frontends</h3><p>Python-compatible syntax is the core constraint. Arbitrary dynamic Python is not promised.</p></article><article class="panel"><h3>Typed IR</h3><p>A shared backend-neutral representation is proposed for compatible source frontends.</p></article><article class="panel"><h3>Native execution</h3><p>Hertz must not embed, link, bundle, invoke, or fall back to CPython.</p></article></div><a href="https://github.com/hertz-language/hertz/tree/main/docs">Read architecture proposals ↗</a></BaseLayout>
-<style>.pipeline{max-width:620px;margin:2rem auto;display:flex;flex-direction:column;align-items:center;gap:.6rem}.pipeline div{width:100%;text-align:center;padding:1rem;border:1px solid var(--border);background:var(--surface);border-radius:8px;font-weight:700}.pipeline small{font-weight:400;color:var(--muted)}.pipeline b{color:var(--accent)}</style>
+<BaseLayout title="Architecture · Hertz">
+  <p class="eyebrow">System design · v0.0.5</p>
+  <h1>Python-style source. Rust-native compiler. Native output.</h1>
+  <p class="lead">Hertz v0.0.5 includes a working Rust frontend, restricted semantic pipeline, Cranelift object generation and native linking.</p>
+  <div class="pipeline">
+    <div>Hertz source <small>.hz · selected Python-style syntax profile</small></div><b>↓</b>
+    <div>Hertz Rust lexer, AST and parser</div><b>↓</b>
+    <div>Semantic lowering, strict type and ownership checks</div><b>↓</b>
+    <div>Typed semantic IR → MIR → verifier</div><b>↓</b>
+    <div>Cranelift native object generation</div><b>↓</b>
+    <div>Platform linker → native executable</div>
+  </div>
+  <div class="notice"><strong>Scope boundary.</strong> Parser acceptance, semantic support and native execution are separate. This is an experimental compiler for a restricted subset, not a complete Python implementation.</div>
+  <div class="grid">
+    <article class="panel"><h3>Hertz-owned frontend</h3><p>The lexer, AST and parser are implemented in Rust for the selected Python-style syntax profile. Ruff parser dependencies are removed from the production compiler path.</p></article>
+    <article class="panel"><h3>Strict type system</h3><p>Function signatures require annotations. Supported local scalar values can be inferred. Any is explicit and never inferred; object is a safe top type.</p></article>
+    <article class="panel"><h3>Native backend</h3><p>Cranelift emits native objects for the documented subset. The backend rejects Any and object until runtime representation and ABI support exist.</p></article>
+  </div>
+  <h2>Supported release targets</h2>
+  <ul><li>Linux x86_64 glibc: CLI and native program linking.</li><li>Linux x86_64 musl: CLI distribution; native program linking on musl hosts is not supported.</li><li>Windows x86_64: CLI and native program linking through MSVC and Windows SDK.</li></ul>
+  <p>Read the <a href="https://github.com/hertz-language/hertz/blob/main/docs/05-compiler-architecture.md">core compiler architecture</a>, <a href="https://github.com/hertz-language/hertz/blob/main/docs/40-hertz-syntax-profile.md">syntax profile</a> and <a href="https://github.com/hertz-language/hertz/blob/main/docs/COMPATIBILITY-MATRIX.md">compatibility matrix</a>.</p>
+</BaseLayout>
+<style>
+.pipeline{max-width:620px;margin:2rem auto;display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.pipeline div{width:100%;text-align:center;padding:1rem;border:1px solid var(--border);background:var(--surface);border-radius:8px;font-weight:700}
+.pipeline small{display:block;font-weight:400;color:var(--muted);margin-top:.25rem}
+.pipeline b{color:var(--accent)}
+</style>

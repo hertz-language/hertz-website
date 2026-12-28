@@ -1,14 +1,14 @@
 ---
 title: "Networking and async"
-summary: "Current networking packages and runtime limitations."
+summary: "Networking ecosystem direction and current compiler/runtime boundaries."
 status: "Planned"
 section: "Ecosystem"
 ---
 
 # Networking and async
 
-The Hertz organization contains an HTTP ecosystem repository. Its presence does not mean that asynchronous networking is wired into the core compiler or runtime.
+Hertz v0.0.5 does not provide an end-to-end supported networking or async runtime. Organization repositories and experiments do not imply that their APIs can be imported or executed by the core compiler.
 
-The long-term design must specify task scheduling, I/O readiness, cancellation, error propagation, resource ownership, and interoperability. Python-compatible `async` and `await` syntax must retain the established syntax shape if supported; the runtime semantics and available library integrations must be documented separately.
+A future networking/runtime contract must specify task scheduling, I/O readiness, cancellation, error propagation, resource ownership, TLS verification and platform behavior. Python-style async/await syntax must remain Python-shaped if adopted, but syntax support, semantic support and runtime availability must be tracked independently.
 
-No end-to-end compiler/runtime async support is advertised by the current status CLI.
+The hz v0.0.5 CLI does not provide a production networking stack, async scheduler or package manager.

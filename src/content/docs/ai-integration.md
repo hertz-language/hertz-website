@@ -1,37 +1,29 @@
 ---
 title: "AI & MCP integration"
-summary: "Connect coding agents to Hertz knowledge through Model Context Protocol."
+summary: "Use authoritative, versioned Hertz documentation with coding agents."
 status: "Planned"
 section: "Tooling"
 ---
 
 # AI & MCP integration
 
-This page is the integration guide for AI coding agents that need accurate Hertz documentation. A hosted MCP service is **not deployed yet**. Do not add a guessed endpoint to an AI client configuration.
+This page describes the intended AI integration policy. A hosted Hertz documentation MCP service is not currently deployed. Do not configure an invented MCP endpoint.
 
-## Intended MCP service
+## Authoritative information
 
-The proposed read-only MCP service will expose official, versioned Hertz information:
+AI coding agents should use the core repository, versioned documentation and release notes:
+- Hertz v0.0.5 release: https://github.com/hertz-language/hertz/releases/tag/v0.0.5
+- Core source: https://github.com/hertz-language/hertz
+- Syntax profile: https://github.com/hertz-language/hertz/blob/main/docs/40-hertz-syntax-profile.md
+- Type system: https://github.com/hertz-language/hertz/blob/main/docs/03-type-system.md
+- Compatibility matrix: https://github.com/hertz-language/hertz/blob/main/docs/COMPATIBILITY-MATRIX.md
 
-- `search_hertz_docs` — search documentation and accepted specification pages.
-- `get_hertz_doc` — retrieve a complete documentation page.
-- `get_hertz_api_reference` — retrieve a module or symbol reference.
-- `get_hertz_language_status` — identify implemented, experimental, proposed, and unsupported features.
-- `get_hertz_examples` — retrieve examples with source and verification status.
-- `get_hertz_cli_reference` — retrieve verified CLI command information.
-- `get_hertz_releases` — retrieve release and asset metadata.
-- `get_hertz_repositories` — retrieve the official organization repository list.
+Responses must distinguish implemented, experimental, planned and proposal features. Parser acceptance must not be described as proof of static or native execution support.
 
-## Why expose status metadata?
+## Proposed MCP service
 
-AI tools must distinguish implemented behavior from proposals and roadmap items. Every response should include the source URL, language/tool version when relevant, and maturity status. Expected output must never be confused with output observed from a compiler.
+A future read-only service may expose document search, versioned page retrieval, language status, verified examples, CLI reference, releases and repository metadata. The exact endpoint, transport, authentication and client setup will be published only after deployment and testing.
 
-## Generic client configuration (future)
+## Security
 
-After a service is deployed and its URL verified, a compatible MCP client will be configured using the documented Streamable HTTP endpoint. The exact endpoint, transport, authentication, and client configuration will be published here only after deployment and integration testing.
-
-## Security model
-
-The public service should be read-only, rate-limited, and restricted to public documentation. It must not expose repository write actions, filesystem access, secrets, or arbitrary code execution. The playground execution service, if deployed, must be separately isolated.
-
-Until then, use the public [Hertz GitHub organization](https://github.com/hertz-language), repository Markdown documents, and this documentation portal directly.
+A public documentation service should be read-only, rate-limited and limited to public material. It must not expose repository write operations, secrets, filesystem access or arbitrary code execution. Any future playground execution service must be separately isolated.

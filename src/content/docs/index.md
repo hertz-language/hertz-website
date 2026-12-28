@@ -1,37 +1,43 @@
 ---
 title: "Introduction"
-summary: "What Hertz is, its goals, and its current maturity."
+summary: "Hertz v0.0.5: a strictly statically typed language with a selected Python-style syntax profile."
 status: "Experimental"
 section: "Start here"
 ---
 
 # Introduction
 
-Hertz is an experimental statically typed, ahead-of-time compiled language project. Its design direction combines Python-compatible source syntax with an independently implemented native runtime.
+Hertz is an experimental, independent programming language implemented in Rust. Its source syntax uses a selected Python-style language profile, while its compiler, parser, semantic analysis, native code generator and CLI are implemented in Rust.
 
-> **Current status: experimental specification/prototype.** The released Rust workspace is a scaffold and status CLI. It does not yet parse or compile Hertz programs.
+> **Current release: v0.0.5 — 2026-12-27.** The release includes a Hertz-owned Rust lexer/parser/AST, strict static checking for a limited semantic subset, a Cranelift native backend for a restricted executable subset, and the hz CLI with self-update and Linux/Windows installers.
 
-## Design goals
+## Language invariants
 
-- Preserve Python syntax as a non-negotiable source-language constraint.
-- Explore static typing and native ahead-of-time compilation.
-- Keep the runtime independent from CPython: no embedding, linking, bundling, invocation, or fallback.
-- Make Python migration explicit. Arbitrary dynamic Python and CPython binary extensions are not automatically compatible.
-- Produce diagnostics for unsupported language features rather than silently changing semantics.
+- Hertz source uses Python syntax forms. Do not introduce proprietary declaration or block syntax such as fn, let, braces, struct, trait or impl.
+- Hertz targets a selected, versioned syntax profile, not the complete Python grammar or CPython runtime.
+- Static typing is the default. Function parameters and return types require explicit annotations.
+- Local scalar types can be inferred in the supported semantic subset. Inference does not make assignments dynamically typed.
+- Any is an explicit type-system escape hatch; it is never inferred implicitly.
+- object is a safe top type, not a dynamic escape hatch.
+- Unsupported syntax or semantics must produce diagnostics. There is no CPython or C-source fallback.
 
-## What works today
+## What works in v0.0.5
 
-The published CLI supports `hertz help`, `hertz version`, and `hertz status`. These commands report toolchain metadata and project status. There is no production compiler or executable-program runtime in the current release.
+The hz CLI supports parse, check, object, link, compile, run, status, doctor and self-update. The native compiler can build and execute programs within its documented subset on supported x86_64 targets.
 
-## The language direction
+Parser acceptance, static semantic support and native execution are separate compatibility dimensions. A construct accepted by the parser is not automatically type-checkable or natively executable.
 
-The proposed native source extension is `.hz`. The project also investigates a constrained `.py` frontend for statically analyzable Python programs. Both are intended to lower into a shared typed intermediate representation where semantics align. This is an architecture proposal, not an implemented compiler pipeline.
+## Type-system boundary
 
-## Project maturity labels
+Any and object are recognized and checked by the semantic type system. The current native backend rejects both because their runtime representations and ABI contracts are not implemented. This is an explicit limitation, not a promise of dynamic native execution.
 
-- **Implemented:** present in released source and verifiable by a user.
-- **Experimental:** prototype or research implementation with limited guarantees.
-- **Proposal:** described in specification/design documents, not necessarily implemented.
-- **Planned:** on the roadmap; not yet available.
+## Package ecosystem direction
 
-Use the labels on this site when evaluating examples, APIs, and tooling.
+Spectrum is the planned package registry/catalog. Project initialization, dependency management, package search and publishing commands are reserved/planned, not implemented in v0.0.5.
+
+## Maturity labels
+
+- **Implemented:** present in the released source and verified by tests or release workflows.
+- **Experimental:** implemented prototype with a restricted subset or limited guarantees.
+- **Planned:** not implemented in the current release.
+- **Proposal:** design work that has not been implemented.
