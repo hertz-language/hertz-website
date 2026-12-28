@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getGoodFirstIssues } from '../lib/github';
+import { repositories } from '../data/repositories';
+const feed = await getGoodFirstIssues();
+const skills = ['Rust','compiler','parser','semantic analysis','MIR','runtime','CLI','testing','documentation','CI','Astro','TypeScript','accessibility'];
+---
+<BaseLayout title="Contribute · Hertz" description="Find a practical way to contribute to Hertz.">
+<p class="eyebrow">Open development · Contributor programme</p>
+<h1>Build Hertz with us.</h1>
+<p class="lead">Choose a contribution path, find a verified GitHub issue, and work through a reviewable change. Hertz is experimental: read implementation boundaries before proposing language or runtime behavior.</p>
+<div class="actions"><a class="button primary" href="https://github.com/hertz-language/hertz/blob/main/CONTRIBUTING.md">Read contribution guide ↗</a><a class="button" href="https://github.com/hertz-language/hertz/issues">Browse issues ↗</a></div>
+<h2>Choose a contribution path</h2>
+<div class="paths">
+<article class="panel"><span class="tag">Beginner</span><h3>First contribution</h3><p>Prerequisites: Git and a GitHub account; install the pinned Rust toolchain for compiler work, or Node.js and pnpm for website work. A documentation-only change may take about 1–3 focused hours; code changes vary substantially by scope. Start with a bounded task and confirm the issue is open before beginning.</p><a href="https://github.com/hertz-language/hertz/labels/good%20first%20issue">Beginner issues ↗</a></article>
+<article class="panel"><span class="tag">Compiler / Rust</span><h3>Core language</h3><p>Install Rust using rustup; the repository pins its toolchain. Run ./scripts/dev-setup.sh, then ./scripts/validate.sh. Work on the Rust frontend, semantic analysis, MIR, verifier, Cranelift backend or CLI. Language and ABI changes require RFC review.</p><a href="https://github.com/hertz-language/hertz">Compiler repository ↗</a></article>
+<article class="panel"><span class="tag">Testing</span><h3>Quality engineering</h3><p>Add parser fixtures, negative semantic tests, CLI integration coverage, regression cases and platform verification.</p><a href="https://github.com/hertz-language/hertz/tree/main/tests">Compiler tests ↗</a></article>
+<article class="panel"><span class="tag">Documentation</span><h3>Explain the language</h3><p>Improve installation, syntax, type-system and architecture documentation. Keep claims aligned with implemented behavior.</p><a href="https://github.com/hertz-language/hertz/tree/main/docs">Documentation ↗</a></article>
+<article class="panel"><span class="tag">Website</span><h3>Developer experience</h3><p>Install Node.js 22 and pnpm 12, run pnpm install --frozen-lockfile, then pnpm run check, pnpm run build and pnpm test. Improve Astro pages, TypeScript data clients, accessibility, responsive layouts and contribution discovery.</p><a href="https://github.com/hertz-language/hertz-website">Website repository ↗</a></article>
+</div>
+<h2>Good first issues</h2>
+<p>Public GitHub issues carrying the <code>good first issue</code> label. This static snapshot refreshes on scheduled website deployments. Failed repository requests are shown separately, never represented as an empty repository.</p>
+<div class="filters">
+<label>Repository<select id="repo-filter"><option value="all">All repositories</option>{repositories.filter(repo => repo.name !== '.github').map(repo => <option value={repo.name}>{repo.name}</option>)}</select></label>
+<label>Skill<select id="skill-filter"><option value="all">All skills</option>{skills.map(skill => <option value={skill.toLowerCase()}>{skill}</option>)}</select></label>
+<label>Difficulty<select id="difficulty-filter"><option value="all">All levels</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
+<label>Search<input id="issue-search" type="search" placeholder="Search issue titles" /></label>
+</div>
+<p id="feed-count" class="tag" aria-live="polite">{feed.issues.length} issues in this build snapshot</p>
+{feed.errors.length > 0 && <div class="notice" role="status"><strong>Some repositories could not be queried.</strong><ul>{feed.errors.map(error => <li>{error.repository}: {error.message}</li>)}</ul></div>}
+<div id="issue-list" class="issues">{feed.issues.map(issue => <article class="panel issue" data-repository={issue.repository} data-labels={issue.labels.map(label => label.name).join('|').toLowerCase()} data-difficulty={issue.labels.map(label => label.name.toLowerCase()).find(label => label.includes('beginner') || label.includes('intermediate') || label.includes('advanced')) || 'unclassified'} data-title={issue.title.toLowerCase()}><span class="tag">{issue.repository} · #{issue.number}</span><h3><a href={issue.html_url} target="_blank" rel="noreferrer">{issue.title} ↗</a></h3><div class="labels">{issue.labels.map(label => <span class="tag">{label.name}</span>)}</div><small>Updated {new Date(issue.updated_at).toLocaleDateString()}</small></article>)}</div>
+{feed.issues.length === 0 && feed.errors.length === 0 && <div class="notice">No open issues currently carry the good first issue label. Browse all open issues or check back after maintainers curate the backlog.</div>}
+<div id="filter-empty" class="notice" hidden>No issues match these filters.</div>
+<h2>Contribution lifecycle</h2>
+<ol><li><strong>Choose an issue.</strong> Confirm it is open, scoped and not already being worked on.</li><li><strong>Agree on the approach.</strong> Syntax, semantics, type-system, runtime ABI, package format and standard-library API changes require an RFC first.</li><li><strong>Implement a focused change.</strong> Add positive, negative, boundary and regression tests.</li><li><strong>Run checks.</strong> Follow repository instructions and run relevant formatting, lint, test and platform checks.</li><li><strong>Open a pull request.</strong> Explain scope, compatibility, evidence and documentation changes.</li><li><strong>Respond to review.</strong> Address feedback and wait for required checks and maintainer approval.</li></ol>
+<div class="notice"><strong>Data policy.</strong> GitHub is the source of truth. A good-first-issue label is not a guarantee of assignment or response time. Contributor totals can omit private activity, bots and repositories outside the selected set. No biography, maintainer role or recognition is inferred from commit counts.</div>
+<div class="actions"><a class="button primary" href="https://github.com/hertz-language/hertz/issues">Open compiler issues ↗</a><a class="button" href="https://github.com/hertz-language/hertz/blob/main/docs/COMMUNITY_OPERATIONS.md">Community process ↗</a></div>
+<script>
+const repo = document.querySelector<HTMLSelectElement>('#repo-filter');
+const skill = document.querySelector<HTMLSelectElement>('#skill-filter');
+const search = document.querySelector<HTMLInputElement>('#issue-search');
+const difficulty = document.querySelector<HTMLSelectElement>('#difficulty-filter');
+const cards = [...document.querySelectorAll<HTMLElement>('.issue')];
+const count = document.querySelector<HTMLElement>('#feed-count');
+const empty = document.querySelector<HTMLElement>('#filter-empty');
+function filterIssues() {
+ let visible = 0;
+ for (const card of cards) {
+  const repoMatch = repo?.value === 'all' || card.dataset.repository === repo?.value;
+  const labels = (card.dataset.labels || '').split('|');
+  const skillMatch = skill?.value === 'all' || labels.some((label: string) => label.includes(skill?.value || ''));
+  const searchMatch = (card.dataset.title || '').includes((search?.value || '').trim().toLowerCase());
+  const difficultyMatch = difficulty?.value === 'all' || card.dataset.difficulty === difficulty?.value;
+  card.hidden = !(repoMatch && skillMatch && searchMatch && difficultyMatch);
+  if (!card.hidden) visible++;
+ }
+ if (count) count.textContent = visible + ' of ' + cards.length + ' issues shown';
+ if (empty) empty.hidden = visible !== 0;
+}
+repo?.addEventListener('change', filterIssues);
+skill?.addEventListener('change', filterIssues);
+search?.addEventListener('input', filterIssues);
+difficulty?.addEventListener('change', filterIssues);
+</script>
+</BaseLayout>
+<style>
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.5rem 0}.paths h3{margin:1rem 0 .4rem}.filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.2rem 0}.filters label{display:grid;gap:.4rem;color:var(--muted);font-size:.85rem;font-weight:700}.filters select,.filters input{width:100%;min-height:44px;padding:.6rem;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px}.issues{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}.issue h3{line-height:1.35}.issue h3 a{color:var(--text)}.labels{display:flex;gap:.4rem;flex-wrap:wrap}.issue small{color:var(--muted)}[hidden]{display:none!important}@media(max-width:650px){.filters{grid-template-columns:1fr}}
+</style>
