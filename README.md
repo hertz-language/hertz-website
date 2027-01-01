@@ -1,6 +1,6 @@
 # Hertz Website
 
-Official developer portal for Hertz v0.0.5, an experimental strictly statically typed language implemented in Rust with a selected Python-style syntax profile.
+Official developer portal for the Hertz programming language. The website tracks the compiler's **v0.0.6 development milestone**; v0.0.6 is experimental and has not been released. Do not treat the development branch or roadmap as a downloadable release.
 
 ## Stack
 
@@ -11,26 +11,26 @@ Official developer portal for Hertz v0.0.5, an experimental strictly statically 
 
 ## Development
 
-~~~sh
+```sh
 pnpm install --frozen-lockfile
 pnpm dev
-~~~
+```
 
 ## Validation and build
 
-~~~sh
+```sh
 pnpm check
 pnpm test
 pnpm build
 pnpm preview
-~~~
+```
 
 ## Routes
 
-- / — v0.0.5 project home and contributor preview
+- / — project home and contributor preview
 - /docs/ — versioned documentation portal
 - /playground/ — editable syntax preview; browser execution is intentionally unavailable
-- /downloads/ — official release assets and checksums
+- /downloads/ — published release assets and checksums only
 - /contributors/ — contributor directory
 - /issues/ — latest issues across official repositories
 - /architecture/, /migration/, /status/, /learn/
@@ -44,11 +44,13 @@ The site reads public data from hertz-language. Optionally set GITHUB_TOKEN in t
 
 See MCP.md. Public JSON metadata is generated as part of the static site. A hosted Streamable HTTP MCP service is a separate deployment and is not claimed to be live.
 
-## Hertz v0.0.5 scope
+## Compiler status and compatibility
 
-The core release includes a Hertz-owned Rust lexer/parser/AST, restricted static semantic checking, MIR verification, Cranelift native object generation, native linking, and the hz CLI with self-update and installers. It is not a complete Python implementation: the syntax profile is selected, and parser acceptance does not imply semantic or native execution support.
+Hertz is an experimental, strictly statically typed language implemented in Rust with a selected Python-style syntax profile. It is not a complete Python implementation. Parser acceptance does not imply semantic checking, native lowering, native execution, runtime service or standard-library support.
 
-Any is explicit and never inferred; object is a safe top type. Both are recognized semantically but rejected by native code generation until runtime representation and ABI support exist. The musl artifact is a CLI distribution; native program linking on musl hosts is not supported. The complete standard library, package manager, formatter, linter, test runner, LSP, debugger and migration engine remain future work.
+The compiler's v0.0.6 branch describes runtime and language expansion work, but is not a release candidate. Internal Rust runtime prototypes, class declaration checks and module graph inspection do not establish those APIs as executable Hertz source features. Consult the [compiler's v0.0.6 compatibility matrix](https://github.com/hertz-language/hertz/blob/v0.0.6/docs/COMPATIBILITY-MATRIX.md) for current stage-by-stage status and the [compiler release page](https://github.com/hertz-language/hertz/releases) for published artifacts.
+
+No version, platform, installer, command or library should be described as released unless its actual GitHub release and hosted verification evidence exist.
 
 ## VS Code integration
 
@@ -56,5 +58,5 @@ The official VS Code extension provides .hz file association, syntax highlightin
 
 ## Release references
 
-- Core compiler: https://github.com/hertz-language/hertz/releases/tag/v0.0.5
+- Core compiler: https://github.com/hertz-language/hertz/releases
 - VS Code extension: https://github.com/hertz-language/vscode-hertz/releases
